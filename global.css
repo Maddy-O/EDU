@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #6C63FF;
+  --color-bg: #F8F9FA;
+  --color-card: #FFFFFF;
+  --color-text: #1A1A2E;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+}
+
+.dark {
+  --color-primary: #7B74FF;
+  --color-bg: #0F0F14;
+  --color-card: #1C1C27;
+  --color-text: #F0EFF8;
+  --color-muted: #9CA3AF;
+  --color-border: #2E2E3A;
+}
