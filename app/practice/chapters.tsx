@@ -4,22 +4,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useChapters } from '@/hooks/usePractice';
+import { getLastRawPayload } from '@/services/practice';
+import { useAuthStore } from '@/stores/authStore';
 import { Colors } from '@/constants/colors';
 import { Strings } from '@/constants/strings';
-import { MOCK_CHAPTERS } from '@/constants/mockPracticeData';
 
 export default function ChaptersScreen() {
   const { subject, label } = useLocalSearchParams<{ subject: string; label: string }>();
+  const cls = useAuthStore((s) => s.user?.class);
   const { data: apiChapters, isLoading, isError, error, refetch } = useChapters(subject);
 
   const isScience = subject === 'science';
-  const subjectColor = isScience ? Colors.success : Colors.primary;
-  const subjectBg = isScience ? '#4CAF5015' : '#6C63FF15';
+  const subjectColor = isScience ? Colors.warning : Colors.primary;
+  const subjectBg = isScience ? '#F59E0B15' : '#0C8F5F15';
   const subjectIcon = isScience ? 'flask-outline' : 'calculator-outline';
 
-  // Fall back to mock CBSE data when API has no data yet
-  const chapters = apiChapters?.length ? apiChapters : (MOCK_CHAPTERS[subject] ?? []);
-  const isUsingMock = !apiChapters?.length && chapters.length > 0;
+  const chapters = apiChapters ?? [];
 
   if (isLoading) {
     return (
@@ -58,7 +58,7 @@ export default function ChaptersScreen() {
         </View>
         <View className="flex-1">
           <Text className="text-xl font-bold text-text">{label ?? subject}</Text>
-          <Text className="text-xs text-muted">CBSE Class 9 &amp; 10</Text>
+          <Text className="text-xs text-muted">{cls ? `CBSE Class ${cls}` : 'CBSE'}</Text>
         </View>
       </View>
 
@@ -68,12 +68,25 @@ export default function ChaptersScreen() {
       >
         <View className="flex-row items-center justify-between mb-4">
           <Text className="text-sm text-muted">{chapters.length} chapters</Text>
-          {isUsingMock && (
-            <View className="bg-warning/10 px-2.5 py-1 rounded-full">
-              <Text className="text-xs font-medium text-warning">Sample data</Text>
-            </View>
-          )}
         </View>
+
+        {chapters.length === 0 ? (
+          <View className="bg-card border border-border rounded-2xl p-8 items-center">
+            <Ionicons name="library-outline" size={40} color={Colors.muted} />
+            <Text className="text-base font-semibold text-text mt-3">No chapters yet</Text>
+            <Text className="text-sm text-muted mt-1 text-center">
+              The backend returned no chapters for {label ?? subject}.
+            </Text>
+            <View className="bg-bg border border-border rounded-xl p-3 mt-4 w-full">
+              <Text className="text-[10px] font-semibold text-muted uppercase tracking-wide mb-1">
+                Raw API response
+              </Text>
+              <Text className="text-xs font-mono text-text" selectable>
+                {JSON.stringify(getLastRawPayload(`chapters:${subject}:${cls ?? 'any'}`), null, 2) ?? '(no response captured)'}
+              </Text>
+            </View>
+          </View>
+        ) : null}
 
         {chapters.map((chapter, idx) => (
           <Pressable

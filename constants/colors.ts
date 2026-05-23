@@ -14,29 +14,29 @@ export interface AppColors {
 }
 
 export const LightColors: AppColors = {
-  primary: '#6C63FF',
-  secondary: '#FF6584',
-  success: '#4CAF50',
-  warning: '#FF9800',
-  error: '#F44336',
-  bg: '#F8F9FA',
+  primary: '#0C8F5F',
+  secondary: '#F97066',
+  success: '#10B981',
+  warning: '#F59E0B',
+  error: '#EF4444',
+  bg: '#FAFBFA',
   card: '#FFFFFF',
-  text: '#1A1A2E',
+  text: '#0D1B14',
   muted: '#6B7280',
-  border: '#E5E7EB',
+  border: '#E6EAE7',
 };
 
 export const DarkColors: AppColors = {
-  primary: '#7B74FF',
-  secondary: '#FF6584',
-  success: '#4CAF50',
-  warning: '#FF9800',
-  error: '#F44336',
-  bg: '#0F0F14',
-  card: '#1C1C27',
-  text: '#F0EFF8',
-  muted: '#9CA3AF',
-  border: '#2E2E3A',
+  primary: '#22C386',
+  secondary: '#FB7C72',
+  success: '#22C386',
+  warning: '#F59E0B',
+  error: '#F87171',
+  bg: '#0B1410',
+  card: '#15201A',
+  text: '#ECF4EF',
+  muted: '#9AA59E',
+  border: '#1F2C25',
 };
 
 // Static fallback — use useTheme().colors for reactive colors in components

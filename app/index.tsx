@@ -12,7 +12,7 @@ export default function Index() {
   if (!isHydrated || !bootstrapReady) {
     return (
       <View className="flex-1 items-center justify-center bg-bg">
-        <ActivityIndicator size="large" color="#6C63FF" />
+        <ActivityIndicator size="large" color="#0C8F5F" />
       </View>
     );
   }

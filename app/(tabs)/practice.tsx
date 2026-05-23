@@ -3,6 +3,7 @@ import { View, Text, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useAuthStore } from '@/stores/authStore';
 import { Colors } from '@/constants/colors';
 import { Strings } from '@/constants/strings';
 
@@ -22,19 +23,20 @@ const SUBJECTS: SubjectCard[] = [
     description: 'Algebra, Geometry, Statistics & more',
     icon: 'calculator-outline',
     color: Colors.primary,
-    bg: '#6C63FF15',
+    bg: '#0C8F5F15',
   },
   {
     key: 'science',
     label: 'Science',
     description: 'Physics, Chemistry & Biology',
     icon: 'flask-outline',
-    color: Colors.success,
-    bg: '#4CAF5015',
+    color: Colors.warning,
+    bg: '#F59E0B15',
   },
 ];
 
 export default function PracticeScreen() {
+  const cls = useAuthStore((s) => s.user?.class);
   return (
     <SafeAreaView className="flex-1 bg-bg">
       <ScrollView
@@ -43,7 +45,9 @@ export default function PracticeScreen() {
       >
         <View className="mt-4 mb-6">
           <Text className="text-2xl font-bold text-text">{Strings.practice.title}</Text>
-          <Text className="text-sm text-muted mt-1">Choose a subject to start practising</Text>
+          <Text className="text-sm text-muted mt-1">
+            {cls ? `CBSE Class ${cls} · ` : ''}Choose a subject to start practising
+          </Text>
         </View>
 
         {SUBJECTS.map((subject) => (

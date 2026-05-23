@@ -1,91 +1,13 @@
-import React, { useState } from 'react';
-import { View, Text, Pressable, ScrollView, ActivityIndicator, Modal } from 'react-native';
+import React from 'react';
+import { View, Text, Pressable, ScrollView, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTopicsInChapter } from '@/hooks/usePractice';
+import { getLastRawPayload } from '@/services/practice';
+import { useAuthStore } from '@/stores/authStore';
 import { Colors } from '@/constants/colors';
 import { Strings } from '@/constants/strings';
-import { getMockTopics } from '@/constants/mockPracticeData';
-import { Topic, PracticeMode } from '@/types';
-
-interface ModeSheetProps {
-  topic: Topic | null;
-  visible: boolean;
-  onClose: () => void;
-}
-
-function ModeSheet({ topic, visible, onClose }: ModeSheetProps) {
-  const handleMode = (mode: PracticeMode) => {
-    onClose();
-    if (!topic) return;
-    router.push({
-      pathname: '/practice/[topicId]',
-      params: { topicId: topic.id, mode },
-    });
-  };
-
-  return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="slide"
-      onRequestClose={onClose}
-    >
-      <Pressable
-        className="flex-1 bg-black/50"
-        onPress={onClose}
-        accessibilityLabel="Close mode selector"
-      >
-        <View className="absolute bottom-0 left-0 right-0 bg-card rounded-t-3xl px-6 pt-5 pb-10">
-          <View className="w-10 h-1 bg-border rounded-full self-center mb-5" />
-          <Text className="text-lg font-bold text-text mb-1" numberOfLines={2}>
-            {topic?.name}
-          </Text>
-          <Text className="text-sm text-muted mb-6">{Strings.practice.chooseMode}</Text>
-
-          <Pressable
-            onPress={() => handleMode('foundation')}
-            accessibilityLabel={Strings.practice.foundation}
-            className="bg-primary/10 border border-primary/20 rounded-2xl px-4 py-4 mb-3 flex-row items-center"
-          >
-            <View className="bg-primary/15 rounded-xl p-2.5 mr-4">
-              <Ionicons name="school-outline" size={22} color={Colors.primary} />
-            </View>
-            <View className="flex-1">
-              <Text className="text-base font-bold text-primary">
-                {Strings.practice.foundation}
-              </Text>
-              <Text className="text-xs text-muted mt-0.5">
-                {Strings.practice.foundationDesc}
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color={Colors.primary} />
-          </Pressable>
-
-          <Pressable
-            onPress={() => handleMode('competitive')}
-            accessibilityLabel={Strings.practice.competitive}
-            className="bg-warning/10 border border-warning/20 rounded-2xl px-4 py-4 flex-row items-center"
-          >
-            <View className="bg-warning/15 rounded-xl p-2.5 mr-4">
-              <Ionicons name="trophy-outline" size={22} color={Colors.warning} />
-            </View>
-            <View className="flex-1">
-              <Text className="text-base font-bold text-warning">
-                {Strings.practice.competitive}
-              </Text>
-              <Text className="text-xs text-muted mt-0.5">
-                {Strings.practice.competitiveDesc}
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color={Colors.warning} />
-          </Pressable>
-        </View>
-      </Pressable>
-    </Modal>
-  );
-}
 
 export default function TopicsScreen() {
   const { subject, chapter, subjectLabel } = useLocalSearchParams<{
@@ -93,15 +15,13 @@ export default function TopicsScreen() {
     chapter: string;
     subjectLabel: string;
   }>();
+  const cls = useAuthStore((s) => s.user?.class);
   const { data: apiTopics, isLoading, isError, error, refetch } = useTopicsInChapter(
     subject,
     chapter,
   );
-  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
 
-  // Fall back to mock topics when API has no data yet
-  const topics = apiTopics?.length ? apiTopics : getMockTopics(chapter);
-  const isUsingMock = !apiTopics?.length && topics.length > 0;
+  const topics = apiTopics ?? [];
 
   if (isLoading) {
     return (
@@ -140,7 +60,9 @@ export default function TopicsScreen() {
             {chapter}
           </Text>
         </View>
-        <Text className="text-xs text-muted ml-9">{subjectLabel ?? subject}</Text>
+        <Text className="text-xs text-muted ml-9">
+          {subjectLabel ?? subject}{cls ? ` · Class ${cls}` : ''}
+        </Text>
       </View>
 
       <ScrollView
@@ -148,18 +70,43 @@ export default function TopicsScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-row items-center justify-between mb-4">
-          <Text className="text-sm text-muted">{topics.length} topics · tap to choose mode</Text>
-          {isUsingMock && (
-            <View className="bg-warning/10 px-2.5 py-1 rounded-full">
-              <Text className="text-xs font-medium text-warning">Sample data</Text>
-            </View>
-          )}
+          <Text className="text-sm text-muted">
+            {topics.length === 0 ? 'No topics' : `${topics.length} topics · tap to choose mode`}
+          </Text>
         </View>
+
+        {topics.length === 0 ? (
+          <View className="bg-card border border-border rounded-2xl p-8 items-center">
+            <Ionicons name="folder-open-outline" size={40} color={Colors.muted} />
+            <Text className="text-base font-semibold text-text mt-3">No topics for this chapter</Text>
+            <Text className="text-sm text-muted mt-1 text-center">
+              The backend has no topics under "{chapter}".
+            </Text>
+            <View className="bg-bg border border-border rounded-xl p-3 mt-4 w-full">
+              <Text className="text-[10px] font-semibold text-muted uppercase tracking-wide mb-1">
+                Raw API response
+              </Text>
+              <Text className="text-xs font-mono text-text" selectable>
+                {JSON.stringify(getLastRawPayload(`topics:${subject}:${chapter}:${cls ?? 'any'}`), null, 2) ?? '(no response captured)'}
+              </Text>
+            </View>
+          </View>
+        ) : null}
 
         {topics.map((topic) => (
           <Pressable
             key={topic.id}
-            onPress={() => setSelectedTopic(topic)}
+            onPress={() =>
+              router.push({
+                pathname: '/practice/sets',
+                params: {
+                  topicId: topic.id,
+                  topicName: topic.name,
+                  chapter,
+                  subject,
+                },
+              })
+            }
             accessibilityLabel={topic.name}
             className="bg-card border border-border rounded-2xl px-4 py-4 mb-3 flex-row items-center"
           >
@@ -174,20 +121,10 @@ export default function TopicsScreen() {
                 </Text>
               )}
             </View>
-            <View className="flex-row gap-1 mr-2">
-              <View className="w-1.5 h-1.5 rounded-full bg-primary/40" />
-              <View className="w-1.5 h-1.5 rounded-full bg-warning/40" />
-            </View>
             <Ionicons name="chevron-forward" size={18} color={Colors.muted} />
           </Pressable>
         ))}
       </ScrollView>
-
-      <ModeSheet
-        topic={selectedTopic}
-        visible={!!selectedTopic}
-        onClose={() => setSelectedTopic(null)}
-      />
     </SafeAreaView>
   );
 }

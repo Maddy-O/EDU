@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView, Pressable, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '@/stores/authStore';
@@ -44,23 +45,31 @@ export default function HomeScreen() {
         </View>
 
         {/* Rank card */}
-        <View className="bg-primary rounded-3xl p-5 mb-4">
-          <Text className="text-white/70 text-xs font-semibold uppercase tracking-wide mb-2">
-            {Strings.home.yourRank}
-          </Text>
-          <Text className="text-white text-4xl font-bold mb-2">Unranked</Text>
+        <LinearGradient
+          colors={['#0C8F5F', '#15AB76', '#22C386']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={{ borderRadius: 24, marginBottom: 16, padding: 20 }}
+        >
+          <View className="flex-row items-center justify-between mb-2">
+            <Text className="text-white/80 text-xs font-semibold uppercase tracking-wide">
+              {Strings.home.yourRank}
+            </Text>
+            <Ionicons name="trophy-outline" size={18} color="rgba(255,255,255,0.7)" />
+          </View>
+          <Text className="text-white text-4xl font-extrabold mb-3">Unranked</Text>
           <View className="flex-row items-center gap-2">
             <View className="bg-white/20 rounded-full px-3 py-1">
-              <Text className="text-white text-xs font-medium">All India</Text>
+              <Text className="text-white text-xs font-semibold">All India</Text>
             </View>
             <View className="bg-white/20 rounded-full px-3 py-1">
-              <Text className="text-white text-xs font-medium">Class {user?.class}</Text>
+              <Text className="text-white text-xs font-semibold">Class {user?.class}</Text>
             </View>
           </View>
-          <Text className="text-white/50 text-xs mt-3">
+          <Text className="text-white/70 text-xs mt-3">
             Complete your first practice session to earn a rank
           </Text>
-        </View>
+        </LinearGradient>
 
         {/* Stats row */}
         <View className="flex-row gap-3 mb-4">
@@ -85,15 +94,22 @@ export default function HomeScreen() {
         <Pressable
           onPress={() => router.push('/(tabs)/practice')}
           accessibilityLabel={Strings.home.practiceNow}
-          className="bg-primary rounded-2xl p-5 flex-row items-center mb-3"
+          className="rounded-2xl mb-3 overflow-hidden"
         >
-          <View className="flex-1">
-            <Text className="text-white font-bold text-lg mb-0.5">
-              {Strings.home.practiceNow}
-            </Text>
-            <Text className="text-white/70 text-sm">Pick a topic and start earning rank</Text>
-          </View>
-          <Ionicons name="arrow-forward-circle" size={36} color="white" />
+          <LinearGradient
+            colors={['#0C8F5F', '#22C386']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={{ padding: 20, flexDirection: 'row', alignItems: 'center' }}
+          >
+            <View className="flex-1">
+              <Text className="text-white font-bold text-lg mb-0.5">
+                {Strings.home.practiceNow}
+              </Text>
+              <Text className="text-white/80 text-sm">Pick a topic and start earning rank</Text>
+            </View>
+            <Ionicons name="arrow-forward-circle" size={36} color="white" />
+          </LinearGradient>
         </Pressable>
 
         {/* Quick subjects */}

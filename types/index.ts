@@ -110,4 +110,59 @@ export interface SubmitPracticePayload {
   topic_id: string;
   mode: PracticeMode;
   answers: SubmitAnswer[];
+  set_index?: number;
+}
+
+export interface SetsState {
+  topic_id: string;
+  mode: PracticeMode;
+  set_size: number;
+  unlock_threshold_pct: number;
+  total_sets: number;
+  sets_completed: number;
+  current_set: number | null;
+}
+
+export interface SubmitPracticeResult {
+  score: number;
+  total: number;
+  accuracy: number;
+  rank_change: number;
+  new_rank: number;
+  streak: number;
+  set_index?: number;
+  sets_completed?: number;
+  set_unlocked?: boolean;
+  unlock_threshold_pct?: number;
+}
+
+export interface UserStatsSubject {
+  subject: string;
+  answered: number;
+  correct: number;
+  accuracy: number;
+}
+
+export interface UserStatsRecentSession {
+  id: string;
+  topic_id: string;
+  topic_name: string;
+  chapter: string | null;
+  subject: string | null;
+  mode: PracticeMode;
+  score: number;
+  total: number;
+  accuracy: number;
+  completed_at: string;
+}
+
+export interface UserStats {
+  rank: number;
+  streak: number;
+  questions_today: number;
+  accuracy_overall: number;
+  total_questions_answered: number;
+  topics_completed: number;
+  subject_breakdown: UserStatsSubject[];
+  recent_sessions: UserStatsRecentSession[];
 }
