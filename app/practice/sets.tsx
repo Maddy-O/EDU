@@ -30,7 +30,7 @@ function SetRow({ index, status, setSize, unlockPct, onPress }: SetRowProps) {
       ? 'border-success/40'
       : 'border-border';
   const bgStyle = isCurrent
-    ? { backgroundColor: '#0C8F5F10' }
+    ? { backgroundColor: '#4F46E510' }
     : isDone
       ? { backgroundColor: '#22C55E10' }
       : undefined;
@@ -58,7 +58,7 @@ function SetRow({ index, status, setSize, unlockPct, onPress }: SetRowProps) {
         className="w-11 h-11 rounded-xl items-center justify-center mr-4"
         style={{
           backgroundColor: isCurrent
-            ? '#0C8F5F1A'
+            ? '#4F46E51A'
             : isDone
               ? '#22C55E1A'
               : '#F3F4F6',

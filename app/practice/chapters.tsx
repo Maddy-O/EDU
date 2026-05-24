@@ -16,7 +16,7 @@ export default function ChaptersScreen() {
 
   const isScience = subject === 'science';
   const subjectColor = isScience ? Colors.warning : Colors.primary;
-  const subjectBg = isScience ? '#F59E0B15' : '#0C8F5F15';
+  const subjectBg = isScience ? '#F59E0B15' : '#4F46E515';
   const subjectIcon = isScience ? 'flask-outline' : 'calculator-outline';
 
   const chapters = apiChapters ?? [];

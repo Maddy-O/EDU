@@ -23,7 +23,7 @@ const SUBJECTS: SubjectCard[] = [
     description: 'Algebra, Geometry, Statistics & more',
     icon: 'calculator-outline',
     color: Colors.primary,
-    bg: '#0C8F5F15',
+    bg: '#4F46E515',
   },
   {
     key: 'science',
@@ -49,6 +49,34 @@ export default function PracticeScreen() {
             {cls ? `CBSE Class ${cls} · ` : ''}Choose a subject to start practising
           </Text>
         </View>
+
+        {/* Mock Test entry — full-length CBSE/JEE/NEET papers */}
+        <Pressable
+          onPress={() => router.push('/(tabs)/mock')}
+          accessibilityLabel={Strings.mock.cta}
+          className="rounded-3xl mb-5 overflow-hidden"
+        >
+          <View
+            className="px-5 py-4 flex-row items-center"
+            style={{ backgroundColor: '#4F46E5' }}
+          >
+            <View
+              className="rounded-2xl p-3 mr-3"
+              style={{ backgroundColor: 'rgba(255,255,255,0.18)' }}
+            >
+              <Ionicons name="document-text-outline" size={26} color="white" />
+            </View>
+            <View className="flex-1">
+              <Text className="text-white font-bold text-base">
+                {Strings.mock.cta}
+              </Text>
+              <Text className="text-white/85 text-xs mt-0.5">
+                {Strings.mock.ctaSub}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="white" />
+          </View>
+        </Pressable>
 
         {SUBJECTS.map((subject) => (
           <Pressable

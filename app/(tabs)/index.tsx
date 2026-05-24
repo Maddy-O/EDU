@@ -46,7 +46,7 @@ export default function HomeScreen() {
 
         {/* Rank card */}
         <LinearGradient
-          colors={['#0C8F5F', '#15AB76', '#22C386']}
+          colors={['#4F46E5', '#6366F1', '#818CF8']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={{ borderRadius: 24, marginBottom: 16, padding: 20 }}
@@ -97,7 +97,7 @@ export default function HomeScreen() {
           className="rounded-2xl mb-3 overflow-hidden"
         >
           <LinearGradient
-            colors={['#0C8F5F', '#22C386']}
+            colors={['#4F46E5', '#818CF8']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={{ padding: 20, flexDirection: 'row', alignItems: 'center' }}
@@ -110,6 +110,29 @@ export default function HomeScreen() {
             </View>
             <Ionicons name="arrow-forward-circle" size={36} color="white" />
           </LinearGradient>
+        </Pressable>
+
+        {/* Mock Test CTA */}
+        <Pressable
+          onPress={() => router.push('/(tabs)/mock')}
+          accessibilityLabel={Strings.mock.cta}
+          className="rounded-2xl mb-3 overflow-hidden border border-border bg-card"
+        >
+          <View className="p-4 flex-row items-center">
+            <View
+              className="rounded-2xl p-3 mr-3"
+              style={{ backgroundColor: '#4F46E515' }}
+            >
+              <Ionicons name="document-text-outline" size={26} color={Colors.primary} />
+            </View>
+            <View className="flex-1">
+              <Text className="text-text font-bold text-base mb-0.5">
+                {Strings.mock.cta}
+              </Text>
+              <Text className="text-muted text-xs">{Strings.mock.ctaSub}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={Colors.muted} />
+          </View>
         </Pressable>
 
         {/* Quick subjects */}

@@ -242,7 +242,7 @@ export default function ProgressScreen() {
         <SubjectBar
           label="Mathematics"
           color={Colors.primary}
-          bg="#0C8F5F15"
+          bg="#4F46E515"
           icon="calculator-outline"
           data={math}
         />

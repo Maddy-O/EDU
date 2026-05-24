@@ -166,3 +166,97 @@ export interface UserStats {
   subject_breakdown: UserStatsSubject[];
   recent_sessions: UserStatsRecentSession[];
 }
+
+// ─── Mock tests ──────────────────────────────────────────────────────────────
+
+export interface MockBlueprintSummary {
+  id: string;
+  name: string;
+  exam_pattern: string;
+  class_level: number;
+  subject_label: string;
+  total_questions: number;
+  total_marks: number;
+  duration_minutes: number;
+}
+
+export interface MockMarking {
+  correct: number;
+  wrong: number;
+  skipped: number;
+  negative: boolean;
+}
+
+export interface MockQuestionOption {
+  label: string;
+  value: string;
+}
+
+export interface MockPaperQuestion {
+  q_no: number;
+  template_id: string;
+  unit: string;
+  difficulty?: number;
+  statement: string;
+  options: MockQuestionOption[];
+}
+
+export interface MockBlueprintCount {
+  unit: string;
+  count: number;
+}
+
+export interface MockPaperStartResponse {
+  test_id: string;
+  blueprint_id?: string;
+  blueprint_name?: string;
+  exam_pattern?: string;
+  subject: string;
+  class_level: number;
+  total_questions: number;
+  total_marks?: number;
+  duration_minutes?: number;
+  marking?: MockMarking;
+  instructions?: string[];
+  status: string;
+  blueprint: MockBlueprintCount[];
+  questions: MockPaperQuestion[];
+}
+
+export type MockAnswerLabel = 'A' | 'B' | 'C' | 'D';
+
+export interface MockSubmitAnswer {
+  template_id: string;
+  selected_label: MockAnswerLabel;
+}
+
+export interface MockSubmitResponse {
+  test_id: string;
+  status: string;
+  score: number;
+  total: number;
+  percent: number;
+  by_unit: { unit: string; attempted: number; correct: number }[];
+}
+
+export interface MockResultQuestion {
+  q_no: number;
+  template_id: string;
+  unit: string;
+  statement: string;
+  options: MockQuestionOption[];
+  your_label: string | null;
+  correct_label: string;
+  is_correct: boolean;
+  solution: string;
+}
+
+export interface MockResultResponse {
+  test_id: string;
+  status: string;
+  score: number;
+  total: number;
+  percent: number;
+  by_unit: { unit: string; attempted: number; correct: number }[];
+  questions: MockResultQuestion[];
+}
