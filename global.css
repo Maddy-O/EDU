@@ -2,20 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light lavender theme with deep-purple accents (matches reference). */
 :root {
-  --color-primary: #4F46E5;
-  --color-bg: #F4F5FA;
+  --color-primary: #5E3FB8;
+  --color-bg: #F5F1F9;
   --color-card: #FFFFFF;
-  --color-text: #0F172A;
-  --color-muted: #64748B;
-  --color-border: #E2E8F0;
+  --color-text: #1C1428;
+  --color-muted: #6F6685;
+  --color-border: #E5DEF0;
 }
 
 .dark {
-  --color-primary: #818CF8;
-  --color-bg: #0B1020;
-  --color-card: #141A2E;
-  --color-text: #E2E8F0;
-  --color-muted: #94A3B8;
-  --color-border: #1E293B;
+  --color-primary: #7C5EE5;
+  --color-bg: #1A1228;
+  --color-card: #2C1F45;
+  --color-text: #F5F0F9;
+  --color-muted: #A095AB;
+  --color-border: #3D2F5A;
 }

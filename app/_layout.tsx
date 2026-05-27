@@ -55,6 +55,8 @@ function AppShell() {
   const { resolvedTheme } = useTheme();
   return (
     <View className="flex-1">
+      {/* Light lavender theme → dark status bar text by default;
+         flip when the user opts into the dark variant. */}
       <StatusBar style={resolvedTheme === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: 'transparent' } }}>
         <Stack.Screen name="index" />
