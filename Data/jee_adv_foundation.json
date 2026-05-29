@@ -1,0 +1,42 @@
+{
+  "id": "jee-adv-foundation",
+  "name": "JEE Advanced Foundation (Class-10 Pattern Mock)",
+  "exam_pattern": "JEE Advanced",
+  "class_level": 10,
+  "subject_label": "Physics + Chemistry + Mathematics",
+  "duration_minutes": 180,
+  "total_questions": 54,
+  "total_marks": 162,
+  "marking": {"correct": 3, "wrong": -1, "skipped": 0, "negative": true},
+  "status_filter": ["competitive"],
+  "instructions": [
+    "The paper has 54 questions across Physics, Chemistry and Mathematics — 18 each.",
+    "Each correct answer is awarded +3 marks; each incorrect answer carries −1 mark.",
+    "Unattempted questions earn 0 marks.",
+    "Time allowed: 180 minutes. Single-correct MCQ only.",
+    "All questions are at the JEE-Advanced rigour bar on the Class-10 NCERT syllabus."
+  ],
+  "sections": [
+    {
+      "name": "Physics",
+      "count": 18,
+      "marks_per_q": 3,
+      "filters": {"class_level": 10, "subject": "science", "branch": "physics"},
+      "difficulty_mix": {"5": 18}
+    },
+    {
+      "name": "Chemistry",
+      "count": 18,
+      "marks_per_q": 3,
+      "filters": {"class_level": 10, "subject": "science", "branch": "chemistry"},
+      "difficulty_mix": {"5": 18}
+    },
+    {
+      "name": "Mathematics",
+      "count": 18,
+      "marks_per_q": 3,
+      "filters": {"class_level": 10, "subject": "math"},
+      "difficulty_mix": {"5": 18}
+    }
+  ]
+}

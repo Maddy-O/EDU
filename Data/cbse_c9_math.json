@@ -1,0 +1,26 @@
+{
+  "id": "cbse-c9-math",
+  "name": "CBSE Class 9 — Mathematics (Mock Paper)",
+  "exam_pattern": "CBSE Board",
+  "class_level": 9,
+  "subject_label": "Mathematics",
+  "duration_minutes": 180,
+  "total_questions": 40,
+  "total_marks": 80,
+  "marking": {"correct": 2, "wrong": 0, "skipped": 0, "negative": false},
+  "instructions": [
+    "All questions are compulsory.",
+    "Each question carries 2 marks.",
+    "No negative marking. Choose the best option.",
+    "Use of calculators is NOT permitted."
+  ],
+  "sections": [
+    {
+      "name": "Mathematics",
+      "count": 40,
+      "marks_per_q": 2,
+      "filters": {"class_level": 9, "subject": "math"},
+      "difficulty_mix": {"2": 6, "3": 12, "4": 14, "5": 8}
+    }
+  ]
+}

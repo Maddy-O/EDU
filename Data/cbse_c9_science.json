@@ -1,0 +1,40 @@
+{
+  "id": "cbse-c9-science",
+  "name": "CBSE Class 9 — Science (Mock Paper)",
+  "exam_pattern": "CBSE Board",
+  "class_level": 9,
+  "subject_label": "Science",
+  "duration_minutes": 180,
+  "total_questions": 40,
+  "total_marks": 80,
+  "marking": {"correct": 2, "wrong": 0, "skipped": 0, "negative": false},
+  "instructions": [
+    "All questions are compulsory.",
+    "Each question carries 2 marks.",
+    "No negative marking. Choose the best option.",
+    "The paper has three sections: Physics, Chemistry, Biology."
+  ],
+  "sections": [
+    {
+      "name": "Physics",
+      "count": 13,
+      "marks_per_q": 2,
+      "filters": {"class_level": 9, "subject": "science", "branch": "physics"},
+      "difficulty_mix": {"2": 2, "3": 4, "4": 4, "5": 3}
+    },
+    {
+      "name": "Chemistry",
+      "count": 13,
+      "marks_per_q": 2,
+      "filters": {"class_level": 9, "subject": "science", "branch": "chemistry"},
+      "difficulty_mix": {"2": 2, "3": 4, "4": 4, "5": 3}
+    },
+    {
+      "name": "Biology",
+      "count": 14,
+      "marks_per_q": 2,
+      "filters": {"class_level": 9, "subject": "science", "branch": "biology"},
+      "difficulty_mix": {"2": 2, "3": 4, "4": 5, "5": 3}
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "jee-main-foundation",
+  "name": "JEE Main Foundation (Class-10 Pattern Mock)",
+  "exam_pattern": "JEE Main",
+  "class_level": 10,
+  "subject_label": "Physics + Chemistry + Mathematics",
+  "duration_minutes": 180,
+  "total_questions": 90,
+  "total_marks": 360,
+  "marking": {"correct": 4, "wrong": -1, "skipped": 0, "negative": true},
+  "status_filter": ["competitive"],
+  "instructions": [
+    "The paper has 90 questions across Physics, Chemistry and Mathematics — 30 each.",
+    "Each correct answer is awarded +4 marks; each incorrect answer carries −1 mark.",
+    "Unattempted questions earn 0 marks.",
+    "Time allowed: 180 minutes. Single-correct MCQ only.",
+    "All questions are from the Class-10 NCERT syllabus at JEE-Advanced rigour."
+  ],
+  "sections": [
+    {
+      "name": "Physics",
+      "count": 30,
+      "marks_per_q": 4,
+      "filters": {"class_level": 10, "subject": "science", "branch": "physics"},
+      "difficulty_mix": {"5": 30}
+    },
+    {
+      "name": "Chemistry",
+      "count": 30,
+      "marks_per_q": 4,
+      "filters": {"class_level": 10, "subject": "science", "branch": "chemistry"},
+      "difficulty_mix": {"5": 30}
+    },
+    {
+      "name": "Mathematics",
+      "count": 30,
+      "marks_per_q": 4,
+      "filters": {"class_level": 10, "subject": "math"},
+      "difficulty_mix": {"5": 30}
+    }
+  ]
+}
