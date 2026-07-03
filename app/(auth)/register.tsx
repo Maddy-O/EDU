@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, ScrollView, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link, router } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
@@ -74,14 +74,20 @@ export default function RegisterScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <Text className="text-3xl font-bold text-text mb-1">{Strings.auth.register}</Text>
-          <Text className="text-base text-muted mb-8">{Strings.app.tagline}</Text>
+          <View className="items-center mb-6">
+            <View style={regStyles.brandCircle}>
+              <Ionicons name="school-outline" size={28} color={Colors.primary} />
+            </View>
+            <Text className="text-2xl font-semibold text-text mt-4">{Strings.auth.register}</Text>
+            <Text className="text-sm text-muted mt-1">Set up your rank profile</Text>
+          </View>
 
           <Controller
             control={control} name="name"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input label={Strings.auth.name} placeholder={Strings.auth.namePlaceholder}
-                autoComplete="name" value={value} onChangeText={onChange}
+                leftIconName="person-outline" autoComplete="name"
+                value={value} onChangeText={onChange}
                 onBlur={onBlur} error={errors.name?.message} />
             )}
           />
@@ -94,6 +100,7 @@ export default function RegisterScreen() {
                 <Input
                   label={Strings.auth.username}
                   placeholder={Strings.auth.usernamePlaceholder}
+                  leftIconName="at-outline"
                   value={value} onChangeText={onChange} onBlur={onBlur}
                   error={errors.username?.message ?? (showUnavailable ? Strings.auth.usernameTaken : undefined)}
                   autoCapitalize="none"
@@ -121,6 +128,7 @@ export default function RegisterScreen() {
             control={control} name="email"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input label={Strings.auth.email} placeholder={Strings.auth.emailPlaceholder}
+                leftIconName="mail-outline"
                 keyboardType="email-address" autoComplete="email" value={value}
                 onChangeText={onChange} onBlur={onBlur} error={errors.email?.message} />
             )}
@@ -129,6 +137,7 @@ export default function RegisterScreen() {
             control={control} name="password"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input label={Strings.auth.password} placeholder={Strings.auth.passwordPlaceholder}
+                leftIconName="lock-closed-outline"
                 secureToggle value={value} onChangeText={onChange}
                 onBlur={onBlur} error={errors.password?.message} />
             )}
@@ -137,6 +146,7 @@ export default function RegisterScreen() {
             control={control} name="confirmPassword"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input label={Strings.auth.confirmPassword} placeholder={Strings.auth.passwordPlaceholder}
+                leftIconName="shield-checkmark-outline"
                 secureToggle value={value} onChangeText={onChange}
                 onBlur={onBlur} error={errors.confirmPassword?.message} />
             )}
@@ -155,6 +165,7 @@ export default function RegisterScreen() {
             control={control} name="school_name"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input label={Strings.auth.schoolName} placeholder={Strings.auth.schoolPlaceholder}
+                leftIconName="school-outline"
                 value={value} onChangeText={onChange}
                 onBlur={onBlur} error={errors.school_name?.message} />
             )}
@@ -163,6 +174,7 @@ export default function RegisterScreen() {
             control={control} name="city"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input label={Strings.auth.city} placeholder={Strings.auth.cityPlaceholder}
+                leftIconName="location-outline"
                 value={value} onChangeText={onChange}
                 onBlur={onBlur} error={errors.city?.message} />
             )}
@@ -186,3 +198,14 @@ export default function RegisterScreen() {
     </SafeAreaView>
   );
 }
+
+const regStyles = StyleSheet.create({
+  brandCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 20,
+    backgroundColor: `${Colors.primary}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

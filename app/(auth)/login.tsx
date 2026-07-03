@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text, ScrollView, KeyboardAvoidingView, Platform, Pressable } from 'react-native';
+import { View, Text, ScrollView, KeyboardAvoidingView, Platform, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link, router } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
@@ -16,6 +16,17 @@ import { Colors } from '@/constants/colors';
 import { AuthData } from '@/types';
 
 WebBrowser.maybeCompleteAuthSession();
+
+const authStyles = StyleSheet.create({
+  brandCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 20,
+    backgroundColor: `${Colors.primary}18`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
 
 // ─── Google button — only mounted when client IDs are configured ──────────────
 
@@ -105,10 +116,13 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View className="flex-1 px-4 justify-center">
-            <Text className="text-3xl font-bold text-text mb-1">
-              {Strings.auth.signIn}
-            </Text>
-            <Text className="text-base text-muted mb-8">{Strings.app.tagline}</Text>
+            <View className="items-center mb-8">
+              <View style={authStyles.brandCircle}>
+                <Ionicons name="school-outline" size={28} color={Colors.primary} />
+              </View>
+              <Text className="text-2xl font-semibold text-text mt-4">{Strings.auth.signIn}</Text>
+              <Text className="text-sm text-muted mt-1">Continue your prep journey</Text>
+            </View>
 
             {/* Google button only renders when client IDs are set */}
             {googleConfigured && (
@@ -122,6 +136,7 @@ export default function LoginScreen() {
                 <Input
                   label={Strings.auth.email}
                   placeholder={Strings.auth.emailPlaceholder}
+                  leftIconName="mail-outline"
                   keyboardType="email-address"
                   autoComplete="email"
                   value={value}
@@ -138,6 +153,7 @@ export default function LoginScreen() {
                 <Input
                   label={Strings.auth.password}
                   placeholder={Strings.auth.passwordPlaceholder}
+                  leftIconName="lock-closed-outline"
                   secureToggle
                   value={value}
                   onChangeText={onChange}
